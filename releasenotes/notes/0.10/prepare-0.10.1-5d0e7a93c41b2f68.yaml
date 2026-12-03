@@ -1,0 +1,6 @@
+---
+prelude: |
+  This is expected to be the final release of ``qiskit-addon-cutting``.
+  The project will be archived and subsequently no longer maintained at
+  the beginning of 2027.  The code remains available and may continue
+  to be used as-is.
