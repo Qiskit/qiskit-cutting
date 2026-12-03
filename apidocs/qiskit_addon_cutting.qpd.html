@@ -7,13 +7,14 @@
         <link rel="prefetch" href="../_static/images/qiskit-light-logo.svg" as="image">
         <link rel="prefetch" href="../_static/images/qiskit-dark-logo.svg" as="image">
 
-    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Quasi-Probability Decomposition (QPD) (qiskit_addon_cutting.qpd) - Qiskit addon: circuit cutting 0.10.0</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Quasi-Probability Decomposition (QPD) (qiskit_addon_cutting.qpd) - Qiskit addon: circuit cutting 0.10.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3ee1c6c6" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=aad6640f" />
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit addon: circuit cutting 0.10.0</div></a>
+      <a href="../index.html"><div class="brand">Qiskit addon: circuit cutting 0.10.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -186,7 +187,7 @@
     <img class="sidebar-logo only-dark" src="../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit addon: circuit cutting 0.10.0</span>
+  <span class="sidebar-brand-text">Qiskit addon: circuit cutting 0.10.1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -301,18 +302,18 @@
 </div>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_addon_cutting.qpd.WeightType">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">WeightType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/weights.html#WeightType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WeightType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/weights.html#WeightType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
 <p>Type of weight associated with a QPD sample.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="qiskit_addon_cutting.qpd.WeightType.EXACT">
-<span class="sig-name descname"><span class="pre">EXACT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType.EXACT" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">EXACT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType.EXACT" title="Link to this definition">¶</a></dt>
 <dd><p>A weight given in proportion to its exact weight</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="qiskit_addon_cutting.qpd.WeightType.SAMPLED">
-<span class="sig-name descname"><span class="pre">SAMPLED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType.SAMPLED" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">SAMPLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qiskit_addon_cutting.qpd.WeightType.SAMPLED" title="Link to this definition">¶</a></dt>
 <dd><p>A weight that was determined through some sampling procedure</p>
 </dd></dl>
 
@@ -350,23 +351,23 @@ either <code class="docutils literal notranslate"><span class="pre">EXACT</span>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qiskit_addon_cutting.qpd.decompose_qpd_instructions">
-<span class="sig-name descname"><span class="pre">decompose_qpd_instructions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instruction_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/decompose.html#decompose_qpd_instructions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.decompose_qpd_instructions" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">decompose_qpd_instructions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instruction_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/decompose.html#decompose_qpd_instructions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.decompose_qpd_instructions" title="Link to this definition">¶</a></dt>
 <dd><p>Replace all QPD instructions in the circuit with local Qiskit operations and measurements.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>circuit</strong> (<span class="sphinx_autodoc_typehints-type">QuantumCircuit</span>) – The circuit containing QPD instructions</p></li>
-<li><p><strong>instruction_ids</strong> (<span class="sphinx_autodoc_typehints-type">Sequence[Sequence[int]]</span>) – A 2D sequence, such that each inner sequence corresponds to indices
+<li><p><strong>circuit</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumCircuit</span></code></a></span>) – The circuit containing QPD instructions</p></li>
+<li><p><strong>instruction_ids</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]]</span>) – A 2D sequence, such that each inner sequence corresponds to indices
 of instructions comprising one decomposition in the circuit. The elements within a
 common sequence belong to a common decomposition and should be sampled together.</p></li>
-<li><p><strong>map_ids</strong> (<span class="sphinx_autodoc_typehints-type">Sequence[int] | None</span>) – Indices to a specific linear mapping to be applied to the decompositions
+<li><p><strong>map_ids</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Indices to a specific linear mapping to be applied to the decompositions
 in the circuit. If no map IDs are provided, the circuit will be decomposed randomly
 according to the decompositions’ joint probability distribution.</p></li>
-<li><p><strong>inplace</strong> (<span class="sphinx_autodoc_typehints-type">bool</span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the <code class="docutils literal notranslate"><span class="pre">circuit</span></code> will be modified in place.</p></li>
+<li><p><strong>inplace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the <code class="docutils literal notranslate"><span class="pre">circuit</span></code> will be modified in place.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type">QuantumCircuit</span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumCircuit</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><p>Circuit which has had all its <a class="reference internal" href="../stubs/qiskit_addon_cutting.qpd.BaseQPDGate.html#qiskit_addon_cutting.qpd.BaseQPDGate" title="qiskit_addon_cutting.qpd.BaseQPDGate"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseQPDGate</span></code></a> instances decomposed into local operations.</p>
@@ -390,7 +391,7 @@ outcomes (accessible at <code class="docutils literal notranslate"><span class="
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qiskit_addon_cutting.qpd.qpdbasis_from_instruction">
-<span class="sig-name descname"><span class="pre">qpdbasis_from_instruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gate</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/decompositions.html#qpdbasis_from_instruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.qpdbasis_from_instruction" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">qpdbasis_from_instruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gate</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_addon_cutting/qpd/decompositions.html#qpdbasis_from_instruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_addon_cutting.qpd.qpdbasis_from_instruction" title="Link to this definition">¶</a></dt>
 <dd><p>Generate a <a class="reference internal" href="../stubs/qiskit_addon_cutting.qpd.QPDBasis.html#qiskit_addon_cutting.qpd.QPDBasis" title="qiskit_addon_cutting.qpd.QPDBasis"><code class="xref py py-class docutils literal notranslate"><span class="pre">QPDBasis</span></code></a> object, given a supported operation.</p>
 <p>All two-qubit gates which implement the <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate#to_matrix" title="(in Qiskit v2.6)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_matrix()</span></code></a> method are
 supported.  This should include the vast majority of gates with no unbound
@@ -501,9 +502,9 @@ is also supported.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=82662543"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=261ea15a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>

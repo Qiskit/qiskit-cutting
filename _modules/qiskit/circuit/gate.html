@@ -6,14 +6,15 @@
         <link rel="prefetch" href="../../../_static/images/qiskit-light-logo.svg" as="image">
         <link rel="prefetch" href="../../../_static/images/qiskit-dark-logo.svg" as="image">
 
-    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>qiskit.circuit.gate - Qiskit addon: circuit cutting 0.10.0</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>qiskit.circuit.gate - Qiskit addon: circuit cutting 0.10.1</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=3ee1c6c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=aad6640f" />
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">Qiskit addon: circuit cutting 0.10.0</div></a>
+      <a href="../../../index.html"><div class="brand">Qiskit addon: circuit cutting 0.10.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -186,7 +187,7 @@
     <img class="sidebar-logo only-dark" src="../../../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit addon: circuit cutting 0.10.0</span>
+  <span class="sidebar-brand-text">Qiskit addon: circuit cutting 0.10.1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -279,7 +280,7 @@
 <span class="c1">#</span>
 <span class="c1"># This code is licensed under the Apache License, Version 2.0. You may</span>
 <span class="c1"># obtain a copy of this license in the LICENSE.txt file in the root directory</span>
-<span class="c1"># of this source tree or at http://www.apache.org/licenses/LICENSE-2.0.</span>
+<span class="c1"># of this source tree or at https://www.apache.org/licenses/LICENSE-2.0.</span>
 <span class="c1">#</span>
 <span class="c1"># Any modifications or derivative works of this code must retain this</span>
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
@@ -288,11 +289,12 @@
 <span class="sd">"""Unitary gate."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Iterable</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit.parameterexpression</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParameterExpression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircuitError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.utils.deprecation</span><span class="w"> </span><span class="kn">import</span> <span class="n">deprecate_arg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.annotated_operation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnnotatedOperation</span><span class="p">,</span> <span class="n">ControlModifier</span><span class="p">,</span> <span class="n">PowerModifier</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.instruction</span><span class="w"> </span><span class="kn">import</span> <span class="n">Instruction</span>
 
@@ -356,7 +358,7 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            CircuitError: If gate is not unitary</span>
 <span class="sd">        """</span>
-        <span class="c1"># pylint: disable=cyclic-import</span>
+
         <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.quantum_info.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Operator</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit.library.generalized_gates.unitary</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnitaryGate</span>
 
@@ -367,15 +369,30 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">AnnotatedOperation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">PowerModifier</span><span class="p">(</span><span class="n">exponent</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Gate"</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Gate</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_return_repeat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Gate"</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_return_repeat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Gate</span><span class="p">:</span>
         <span class="n">gate</span> <span class="o">=</span> <span class="n">Gate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">exponent</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">num_qubits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">[])</span>
         <span class="n">gate</span><span class="o">.</span><span class="n">validate_parameter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">validate_parameter</span>
         <span class="n">gate</span><span class="o">.</span><span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span>
         <span class="k">return</span> <span class="n">gate</span>
 
+    <span class="nd">@deprecate_arg</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"annotated"</span><span class="p">,</span>
+        <span class="n">since</span><span class="o">=</span><span class="s2">"2.3"</span><span class="p">,</span>
+        <span class="n">additional_msg</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"The method Gate.control() no longer accepts `annotated=None`. The new default is "</span>
+            <span class="s2">"`annotated=True`, which represents the controlled gate as an `AnnotatedOperation` "</span>
+            <span class="s2">"(unless a dedicated controlled-gate class already exists). You can explicitly set "</span>
+            <span class="s2">"`annotated=False` to preserve the previous behavior. However, using `annotated=True` "</span>
+            <span class="s2">"is recommended, as it defers construction of the controlled circuit to transpiler, "</span>
+            <span class="s2">"and furthermore enables additional controlled-gate optimizations (typically leading "</span>
+            <span class="s2">"to higher-quality circuits)."</span>
+        <span class="p">),</span>
+        <span class="n">predicate</span><span class="o">=</span><span class="k">lambda</span> <span class="n">my_arg</span><span class="p">:</span> <span class="n">my_arg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">removal_timeline</span><span class="o">=</span><span class="s2">"in Qiskit 3.0"</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">control</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">num_ctrl_qubits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -385,30 +402,33 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Return the controlled version of itself.</span>
 
-<span class="sd">        Implemented either as a controlled gate (ref. :class:`.ControlledGate`)</span>
-<span class="sd">        or as an annotated operation (ref. :class:`.AnnotatedOperation`).</span>
+<span class="sd">        The controlled gate is implemented as :class:`.ControlledGate` when ``annotated``</span>
+<span class="sd">        is ``False``, and as :class:`.AnnotatedOperation` when ``annotated`` is ``True``.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            num_ctrl_qubits: number of controls to add to gate (default: ``1``)</span>
-<span class="sd">            label: optional gate label. Ignored if implemented as an annotated</span>
-<span class="sd">                operation.</span>
-<span class="sd">            ctrl_state: the control state in decimal or as a bitstring</span>
-<span class="sd">                (e.g. ``'111'``). If ``None``, use ``2**num_ctrl_qubits-1``.</span>
-<span class="sd">            annotated: indicates whether the controlled gate is implemented</span>
-<span class="sd">                as an annotated gate. If ``None``, this is set to ``False``</span>
-<span class="sd">                if the controlled gate can directly be constructed, and otherwise</span>
-<span class="sd">                set to ``True``. This allows defering the construction process in case the</span>
-<span class="sd">                synthesis of the controlled gate requires more information (e.g.</span>
-<span class="sd">                values of unbound parameters).</span>
+<span class="sd">            num_ctrl_qubits: Number of controls to add. Defaults to ``1``.</span>
+<span class="sd">            label: Optional gate label. Defaults to ``None``.</span>
+<span class="sd">                Ignored if the controlled gate is implemented as an annotated operation.</span>
+<span class="sd">            ctrl_state: The control state of the gate, specified either as an integer or a bitstring</span>
+<span class="sd">                (e.g. ``"110"``). If ``None``, defaults to the all-ones state ``2**num_ctrl_qubits - 1``.</span>
+<span class="sd">            annotated: Indicates whether the controlled gate should be implemented as a controlled gate</span>
+<span class="sd">                or as an annotated operation. If ``None``, treated as ``False``.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            Controlled version of the given operation.</span>
+<span class="sd">            A controlled version of this gate.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            QiskitError: unrecognized mode or invalid ctrl_state</span>
+<span class="sd">            QiskitError: invalid ``num_ctrl_qubits`` or ``ctrl_state``.</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">num_ctrl_qubits</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">CircuitError</span><span class="p">(</span><span class="s2">"The number of control qubits must be non-negative."</span><span class="p">)</span>
+
+        <span class="c1"># In the special case that we have 0 control qubits, we return the copy of the gate itself.</span>
+        <span class="k">if</span> <span class="n">num_ctrl_qubits</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
         <span class="k">if</span> <span class="ow">not</span> <span class="n">annotated</span><span class="p">:</span>  <span class="c1"># captures both None and False</span>
-            <span class="c1"># pylint: disable=cyclic-import</span>
+
             <span class="kn">from</span><span class="w"> </span><span class="nn">._add_control</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_control</span>
 
             <span class="k">return</span> <span class="n">add_control</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_ctrl_qubits</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">ctrl_state</span><span class="p">)</span>
@@ -572,9 +592,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=82662543"></script>
-    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=261ea15a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/thebelab-helper.js"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
